@@ -48,11 +48,11 @@ python scripts/run_demo.py
 
 The [case matrix](results/report.md), [raw results](results/case-results.json), and [metrics](results/metrics.json) are committed. The [example context](results/example-context.json) shows what a resumed worker receives. A trailing newline in the file is an artifact delimiter; the budget applies to the JSON payload before that newline.
 
-## What the experiment supports
+## Why four handoffs failed
 
-Across **14 authored contract cases**, the guarded packer meets **14/14**, compared with **1/14** for an intentionally incomplete recent-first baseline and **10/14** for a stronger validity-aware recent-first ablation. The latter retains source, tenant, state, and minimum-budget checks, but fills context by recency without reserving required facts. It isolates the value of reservation from the validity gates. The cases include version changes, source edits, conflicting leaves, expiry, withdrawal, missing required facts, tenant denial, and a budget that cannot hold required context.
+The validity-aware baseline checks sources, tenant access, record state and the minimum budget. It still fills the envelope from newest record to oldest. The guarded packer first reserves room for facts the next worker needs. The [case matrix](results/report.md) shows which handoffs changed when that reservation was available.
 
-This is a targeted protocol demonstration. Both ablations were written here; neither represents ECC's memory implementation or a claim of general agent accuracy. No LLM answers were evaluated.
+These are authored protocol cases. Both comparison methods were built for this experiment. The checks grade the context handed to a worker. No LLM answers were evaluated.
 
 ## Read the work
 
