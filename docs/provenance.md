@@ -1,8 +1,6 @@
 # Original work and references
 
-This independent portfolio project was developed for Vedant Thaker with AI implementation assistance. Its report structure follows Vedant's supplied examples: define the decision, inspect the evidence, test the failure boundary, measure the result, and state the limit. The private source prompts and resume are not included.
-
-The implementation and fictional fixtures are original. No historical employer performance, client use, or business result is established by this repository.
+Vedant Thaker used AI assistance to implement and test this handoff experiment. The revision ledger, byte budget and fourteen contract cases use a fictional grocery-planning workflow.
 
 Conceptual reference: [ECC](https://github.com/affaan-m/ECC), MIT, inspected at commit `b38be6a7f6350964d59328b52f0624e1d1d552d1`.
 

@@ -4,11 +4,9 @@ An agent resuming a grocery-planning job needs the rollback version and the laun
 
 On 14 fixed handoff cases, recent-first passed one, the validity-aware version passed ten and the guarded packer passed all fourteen. The interesting cases are the four the stronger baseline missed. [Case-by-case comparison](results/case-results.json) · [Example handoff](results/example-context.json)
 
-## Which facts survive a handoff?
+## The case that used 1,277 bytes
 
-Relevance is only part of the problem. A remembered approval may have been withdrawn. A source may have changed. Two records may disagree. Squeezing these records into a smaller prompt does not resolve those conditions.
-
-My decision was to validate the current record first, reserve required facts second, and rank optional context last.
+In `latest-explicit-version`, both recency baselines filled 1,284 bytes with five status updates. They omitted the rollback version. The guarded packer reserved space for `rollback-v2` and `launch` before adding optional context. Its complete envelope used 1,277 bytes. The [raw case](results/case-results.json) lists the IDs each method sent.
 
 ## Ledger and packing rules
 
@@ -55,8 +53,6 @@ The [case matrix](results/report.md), [raw results](results/case-results.json), 
 Across **14 authored contract cases**, the guarded packer meets **14/14**, compared with **1/14** for an intentionally incomplete recent-first baseline and **10/14** for a stronger validity-aware recent-first ablation. The latter retains source, tenant, state, and minimum-budget checks, but fills context by recency without reserving required facts. It isolates the value of reservation from the validity gates. The cases include version changes, source edits, conflicting leaves, expiry, withdrawal, missing required facts, tenant denial, and a budget that cannot hold required context.
 
 This is a targeted protocol demonstration. Both ablations were written here; neither represents ECC's memory implementation or a claim of general agent accuracy. No LLM answers were evaluated.
-
-The useful outcome is the failure behavior: a handoff that cannot support its required decision stops with an inspectable reason. It does not quietly substitute stale evidence.
 
 ## Read the work
 
